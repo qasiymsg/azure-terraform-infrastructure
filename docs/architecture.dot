@@ -1,0 +1,17 @@
+digraph AzureLab {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.6, ranksep=0.6, fontname="Arial", label="Azure Terraform lab | East US", labelloc=t, fontsize=21];
+  node [shape=box, style="rounded,filled", fillcolor="#eaf4ff", color="#2563a6", fontname="Arial", fontsize=13, margin="0.23,0.16"];
+  edge [fontname="Arial", fontsize=10, color="#536878"];
+  tf [label="Terraform HCL\nAzureRM provider 3.117.1", fillcolor="#f1eafa", color="#7542b9"];
+  subgraph cluster_rg {
+    label="Dedicated lab resource group"; style="rounded"; color="#2563a6"; fontname="Arial"; fontsize=15;
+    subgraph cluster_vnet {
+      label="vnet-terraform | 10.0.0.0/16"; style="rounded,filled"; color="#60a5fa"; fillcolor="#f1f7ff"; fontname="Arial"; fontsize=13;
+      sn [label="snet-backend\n10.0.1.0/24"];
+    }
+    nsg [label="nsg-web\nDefault rules only\nNot associated", fillcolor="#fff1d6", color="#b7791f"];
+    {rank=same; sn; nsg;}
+  }
+  tf -> sn [label="provisions network"];
+  tf -> nsg [label="incremental addition"];
+}
